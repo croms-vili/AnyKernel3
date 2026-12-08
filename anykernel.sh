@@ -6,8 +6,8 @@
 properties() { '
 kernel.string=Lunaris Kernel for Xiaomi 11T Pro (vili)
 do.devicecheck=1
-do.modules=0
-do.systemless=1
+do.modules=1
+do.systemless=0
 do.cleanup=1
 do.cleanuponabort=0
 device.name1=vili
@@ -98,7 +98,13 @@ PATCH_VBMETA_FLAG=auto;
 reset_ak;
 
 # vendor_boot install
-split_boot; # use split_boot to skip ramdisk unpack, e.g. for dtb on devices with hdr v4 but no vendor_kernel_boot
-flash_boot; # use flash_boot to skip ramdisk repack, e.g. for dtb on devices with hdr v4 but no vendor_kernel_boot
+dump_boot;
+if [ -d "$AKHOME/vendor_ramdisk/lib/modules" ] && [ -d "$RAMDISK/lib/modules" ]; then
+  cp -af "$AKHOME/vendor_ramdisk/lib/modules/"*.ko "$RAMDISK/lib/modules/";
+  chmod 644 "$RAMDISK/lib/modules/"*.ko;
+  chown 0:0 "$RAMDISK/lib/modules/"*.ko;
+fi;
+repack_ramdisk;
+flash_boot;
 ## end vendor_boot install
 
