@@ -105,7 +105,6 @@ patch_cmdline "mtdoops.record_size=" "mtdoops.record_size=2097152";
 patch_cmdline "mtdoops.dump_oops=" "mtdoops.dump_oops=1";
 patch_cmdline "log_buf_len=" "log_buf_len=2M";
 patch_cmdline "ignore_loglevel" "ignore_loglevel";
-patch_cmdline "oops=" "oops=panic";
 patch_cmdline "panic=" "panic=5";
 patch_cmdline "softlockup_panic=" "softlockup_panic=1";
 patch_cmdline "hung_task_panic=" "hung_task_panic=1";
