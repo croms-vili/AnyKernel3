@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=BakaSU + SuSFS v2.3.0 Kernel for Xiaomi 11T Pro (vili)
+kernel.string=Lunaris Kernel for Xiaomi 11T Pro (vili)
 do.devicecheck=1
 do.modules=0
 do.systemless=1
